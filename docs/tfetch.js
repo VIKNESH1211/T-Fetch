@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.4.0";
+  var VERSION = "2.5.0";
   var INDEX_PATH = "/academicregistry/exams/past-papers/annual/";
   var REQUEST_DELAY_MS = 1000;
   var PREFS_KEY = "tfetch:prefs";
@@ -202,21 +202,23 @@
   var CSS = [
     ":host{all:initial}",
     "*{box-sizing:border-box}",
-    ".panel{position:fixed;top:12px;right:12px;bottom:12px;width:420px;max-width:calc(100vw - 24px);z-index:2147483647;display:flex;flex-direction:column;overflow:hidden;",
-    "border-radius:28px;color:#F5EEF8;font:14px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;",
+    ".panel{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;z-index:2147483647;display:flex;flex-direction:column;overflow:hidden;",
+    "border-radius:0;color:#F5EEF8;font:14px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;",
     "background:radial-gradient(120% 60% at 100% 0%,rgba(196,120,196,.45),transparent 60%),radial-gradient(90% 50% at 0% 25%,rgba(122,90,248,.35),transparent 60%),radial-gradient(80% 40% at 50% 110%,rgba(216,242,106,.10),transparent 70%),rgba(22,15,28,.94);",
     "backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);",
-    "border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(10,4,16,.55),inset 0 1px 0 rgba(255,255,255,.08);",
-    "transform:translateX(0);opacity:1;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}",
-    ".panel.hidden{transform:translateX(calc(100% + 24px));opacity:0}",
+    "border:0;border-left:1px solid rgba(255,255,255,.12);box-shadow:-20px 0 60px rgba(10,4,16,.45);",
+    "transform:translateX(0);opacity:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}",
+    ".panel.hidden{transform:translateX(100%);visibility:hidden}",
     "@media (prefers-reduced-motion:reduce){.panel{transition:none}}",
     ".view{display:flex;flex-direction:column;min-height:0;flex:1}",
-    ".head{padding:24px 24px 14px;position:relative;flex:none}",
-    ".brand{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;letter-spacing:.2px;color:#EBDDF3}",
-    ".dot{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#E9C8FF,#9C7BFF);display:inline-grid;place-items:center;color:#1B1222;font-size:11px;font-weight:800}",
-    ".head h1{margin:14px 0 0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.4px}",
+    ".tb{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 18px;border-bottom:1px solid rgba(255,255,255,.08)}",
+    ".hw{flex:none}",
+    ".head{padding:22px 20px 12px}",
+    ".brand{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#F5EEF8}",
+    ".dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E9C8FF,#9C7BFF);display:inline-grid;place-items:center;color:#1B1222;font-size:12px;font-weight:800}",
+    ".head h1{margin:0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.4px}",
     ".head p{margin:8px 0 0;color:rgba(245,238,248,.66);font-size:13px}",
-    ".x{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#F5EEF8;font-size:15px;cursor:pointer;display:grid;place-items:center}",
+    ".x{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#F5EEF8;font-size:15px;cursor:pointer;display:grid;place-items:center}",
     ".x:hover{background:rgba(255,255,255,.16)}",
     ".body{flex:1;overflow:auto;padding:8px 18px 16px;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}",
     ".card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}",
@@ -310,11 +312,9 @@
 
   // home view
   function head(title, sub) {
-    return el("div", { class: "head" }, [
-      closeBtn(),
-      el("span", { class: "brand" }, [el("span", { class: "dot", text: "T" }), "T Fetch"]),
-      el("h1", { text: title }),
-      el("p", { text: sub })
+    return el("div", { class: "hw" }, [
+      el("div", { class: "tb" }, [el("span", { class: "brand" }, [el("span", { class: "dot", text: "T" }), "T Fetch"]), closeBtn()]),
+      el("div", { class: "head" }, [el("h1", { text: title }), el("p", { text: sub })])
     ]);
   }
   var TRUST = [
@@ -421,8 +421,11 @@
     Array.prototype.forEach.call(panel.querySelectorAll(".body"), function (b) { b.scrollTop = 0; });
     if (which === "main") setTimeout(function () { (user.value ? (pass.value ? modules : pass) : user).focus(); }, 50);
   }
-  function hide() { panel.classList.add("hidden"); }
-  function open() { panel.classList.remove("hidden"); }
+  // Make room for the sidebar on wide windows, like Chrome's side panel.
+  var html = document.documentElement, oldMargin = html.style.marginRight;
+  function push(on) { html.style.marginRight = on && window.innerWidth >= 1000 ? "400px" : oldMargin; }
+  function hide() { panel.classList.add("hidden"); push(false); }
+  function open() { panel.classList.remove("hidden"); push(true); }
   function toggle() { panel.classList.contains("hidden") ? open() : hide(); }
 
   function write(line) { log.textContent += line + "\n"; log.scrollTop = log.scrollHeight; }
