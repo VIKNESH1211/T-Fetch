@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.1.0";
+  var VERSION = "2.2.0";
   var INDEX_PATH = "/academicregistry/exams/past-papers/annual/";
   var REQUEST_DELAY_MS = 1000;
   var PREFS_KEY = "tfetch:prefs";
@@ -225,8 +225,7 @@
     "li::marker{color:#C9A8F5}",
     ".staff{background:linear-gradient(135deg,rgba(201,168,245,.16),rgba(216,242,106,.08));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;font-size:13px;color:rgba(245,238,248,.86)}",
     "a{color:#E2C7FF}",
-    "label{display:block;font-weight:600;margin:12px 0 6px;font-size:12px;color:rgba(245,238,248,.72);letter-spacing:.2px}",
-    "label:first-of-type{margin-top:0}",
+    "label{display:block;font-weight:600;margin:0 0 6px;font-size:12px;color:rgba(245,238,248,.72);letter-spacing:.2px}",
     "input[type=text],input[type=password]{width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;font:inherit;font-size:14px;color:#F5EEF8;background:rgba(10,6,14,.45);outline:none;transition:border-color .15s,box-shadow .15s}",
     "input::placeholder{color:rgba(245,238,248,.38)}",
     "input:focus{border-color:#C9A8F5;box-shadow:0 0 0 4px rgba(201,168,245,.18)}",
@@ -251,6 +250,25 @@
     ".link{background:none;border:0;color:#E2C7FF;font:inherit;font-size:12px;cursor:pointer;padding:0}",
     ".muted{color:rgba(245,238,248,.5);font-size:12px}",
     ".muted a{color:rgba(245,238,248,.6)}",
+    "[hidden]{display:none!important}",
+    ".trust{display:grid;gap:14px}",
+    ".tr{display:flex;gap:12px;align-items:flex-start}",
+    ".tr .e{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}",
+    ".tr b{display:block;font-size:13px}.tr span{display:block;font-size:12px;color:rgba(245,238,248,.62);line-height:1.4}",
+    "summary{cursor:pointer;font-weight:600;font-size:13px;color:#E2C7FF;list-style:none;display:flex;justify-content:space-between;gap:8px}",
+    "summary::-webkit-details-marker{display:none}",
+    "summary::after{content:'+';font-size:16px;line-height:1}details[open]>summary::after{content:'−'}",
+    ".more[open] summary{margin-bottom:14px}",
+    ".field+.field{margin-top:14px}",
+    ".pw{position:relative}.pw input{padding-right:72px}",
+    ".eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;border-radius:999px;padding:7px 11px;background:rgba(255,255,255,.10);color:#E2C7FF;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}",
+    ".eye:hover{background:rgba(255,255,255,.16)}.eye:focus-visible{outline:2px solid #D8F26A;outline-offset:2px}",
+    "input[aria-invalid=true]{border-color:#FF9DB0;box-shadow:0 0 0 4px rgba(255,157,176,.14)}",
+    ".ferr{color:#FF9DB0;font-size:12px;font-weight:600;margin-top:7px}.ferr:empty{display:none}",
+    ".actions{display:grid;gap:12px;justify-items:center;margin:4px 0 16px}",
+    ".wide{width:100%;padding:15px 18px;font-size:15px}",
+    ".progress{margin-bottom:12px}",
+    ".logwrap{margin-top:4px}.logwrap .log{margin-top:10px}",
     "@media (max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}"
   ].join("");
 
@@ -279,20 +297,32 @@
   function closeBtn() { return el("button", { class: "x", title: "Close T Fetch", "aria-label": "Close", text: "✕", onclick: hide }); }
 
   // home view
+  function head(title, sub) {
+    return el("div", { class: "head" }, [
+      closeBtn(),
+      el("span", { class: "brand" }, [el("span", { class: "dot", text: "T" }), "T Fetch"]),
+      el("h1", { text: title }),
+      el("p", { text: sub })
+    ]);
+  }
+  var TRUST = [
+    ["🔒", "Your password stays in this browser", "It only goes to www.tcd.ie, and T Fetch never saves it."],
+    ["🙈", "No tracking", "No servers, accounts or analytics. Nothing is sent to the developer."],
+    ["🎓", "Unofficial", "Student-made. Not affiliated with Trinity College Dublin."]
+  ];
   var skip = el("input", { type: "checkbox" });
   skip.checked = !!prefs.skipHome;
   var home = el("div", { class: "view" }, [
-    el("div", { class: "head" }, [
-      closeBtn(),
-      el("span", { class: "brand" }, [el("span", { class: "dot", text: "T" }), "T Fetch"]),
-      el("h1", { text: "Hey Trinity folks 👋" }),
-      el("p", { text: "Every past paper for your module, from every year, in one click. Unofficial and student-made, for any course." })
-    ]),
+    head("Hey Trinity folks 👋", "Every past paper for your module, from every year, in one zip. For any course."),
     el("div", { class: "body" }, [
       el("div", { class: "steps" }, STEPS.map(function (s) {
         return el("div", { class: "step" }, [el("div", { class: "e", text: s[0] }), el("b", { text: s[1] }), el("span", { text: s[2] })]);
       })),
-      el("div", { class: "card" }, [
+      el("div", { class: "card trust" }, TRUST.map(function (t) {
+        return el("div", { class: "tr" }, [el("span", { class: "e", "aria-hidden": "true", text: t[0] }), el("div", null, [el("b", { text: t[1] }), el("span", { text: t[2] })])]);
+      })),
+      el("details", { class: "card more" }, [
+        el("summary", { text: "Read the full privacy, legal and staff notes" }),
         el("h3", { text: "🔐 Your privacy" }), list(PRIVACY),
         el("h3", { text: "⚖️ Legal and fair use" }), list(LEGAL),
         el("h3", { text: "🎓 A note for Trinity staff" }),
@@ -300,7 +330,7 @@
       ])
     ]),
     el("div", { class: "foot" }, [
-      el("label", { class: "check" }, [skip, "Skip this screen next time"]),
+      el("label", { class: "check" }, [skip, "Skip this next time"]),
       el("button", { class: "btn primary", text: "Get started →", onclick: function () {
         prefs.skipHome = skip.checked; savePrefs(prefs); show("main");
       } })
@@ -308,44 +338,69 @@
   ]);
 
   // main view
-  var user = el("input", { type: "text", name: "username", autocomplete: "username", spellcheck: "false", autocapitalize: "off" });
+  var fid = 0;
+  function field(labelText, input, hintText, extra) {
+    var id = "tf-" + (++fid), err = el("div", { class: "ferr", id: id + "-e", "aria-live": "polite" });
+    input.id = id;
+    input.setAttribute("aria-describedby", id + "-e" + (hintText ? " " + id + "-h" : ""));
+    input._err = err;
+    input.addEventListener("input", function () { clearError(input); });
+    return el("div", { class: "field" }, [
+      el("label", { for: id, text: labelText }),
+      extra ? el("div", { class: "pw" }, [input, extra]) : input,
+      err,
+      hintText ? el("div", { class: "hint", id: id + "-h", text: hintText }) : null
+    ]);
+  }
+  function fieldError(input, msg) { input.setAttribute("aria-invalid", "true"); input._err.textContent = msg; input.focus(); }
+  function clearError(input) { input.removeAttribute("aria-invalid"); input._err.textContent = ""; }
+
+  var user = el("input", { type: "text", name: "username", autocomplete: "username", spellcheck: "false", autocapitalize: "off", placeholder: "e.g. jbloggs" });
   user.value = prefs.username || "";
   var pass = el("input", { type: "password", name: "password", autocomplete: "current-password" });
-  var modules = el("input", { type: "text", placeholder: "BU1001, financial accounting", spellcheck: "false" });
-  var bar = el("i"), status = el("div", { class: "status", text: "Enter your login and a module, then press Download." });
-  var log = el("div", { class: "log", "aria-live": "polite" });
-  var downloadBtn = el("button", { class: "btn primary", type: "submit", text: "⬇  Download papers" });
-  var listBtn = el("button", { class: "btn ghost", type: "button", text: "👀 Just show" });
-  var cancelBtn = el("button", { class: "btn ghost", type: "button", text: "Cancel", disabled: "" });
-  var form = el("form", { autocomplete: "on" }, [
+  var eye = el("button", { class: "eye", type: "button", text: "Show", "aria-label": "Show password", "aria-pressed": "false", onclick: function () {
+    var showing = pass.type === "text";
+    pass.type = showing ? "password" : "text";
+    eye.textContent = showing ? "Show" : "Hide";
+    eye.setAttribute("aria-pressed", String(!showing));
+    eye.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+  } });
+  var modules = el("input", { type: "text", placeholder: "BU1001 or financial accounting", spellcheck: "false", autocomplete: "off" });
+
+  var downloadBtn = el("button", { class: "btn primary wide", type: "submit", text: "⬇  Download papers" });
+  var listBtn = el("button", { class: "link", type: "button", text: "Or preview the list first" });
+  var cancelBtn = el("button", { class: "btn ghost wide", type: "button", text: "Cancel", hidden: "" });
+  var againBtn = el("button", { class: "btn ghost wide", type: "button", text: "Get another module", hidden: "" });
+
+  var bar = el("i");
+  var status = el("div", { class: "status", role: "status", "aria-live": "polite" });
+  var log = el("div", { class: "log" });
+  var logBox = el("details", { class: "logwrap" }, [el("summary", { text: "Show details" }), log]);
+  var progress = el("div", { class: "progress", hidden: "" }, [el("div", { class: "bar" }, [bar]), status, logBox]);
+
+  var form = el("form", { autocomplete: "on", novalidate: "" }, [
     el("div", { class: "card" }, [
       el("h2", null, [el("span", { class: "n", text: "1" }), "Your TCD login"]),
-      el("label", { text: "Username" }), user,
-      el("label", { text: "Password" }), pass,
-      el("div", { class: "hint", text: "Your TCD username and local web access password, the same ones TCD's past papers page asks for." })
+      field("Username", user),
+      field("Password", pass, "Your local web access password, the one TCD's past papers page asks for.", eye)
     ]),
     el("div", { class: "card" }, [
       el("h2", null, [el("span", { class: "n", text: "2" }), "Which module?"]),
-      el("label", { text: "Code or name" }), modules,
-      el("div", { class: "hint", text: "e.g. BU1001 or financial accounting. Several? Use commas." })
+      field("Module code or name", modules, "Several modules? Separate them with commas.")
     ]),
-    el("div", { class: "row" }, [downloadBtn, listBtn, cancelBtn])
+    el("div", { class: "actions" }, [downloadBtn, cancelBtn, listBtn])
   ]);
   var main = el("div", { class: "view" }, [
-    el("div", { class: "head" }, [
-      closeBtn(),
-      el("span", { class: "brand" }, [el("span", { class: "dot", text: "T" }), "T Fetch"]),
-      el("h1", { text: "Get your past papers" }),
-      el("p", { text: "🔒 Your password stays in this browser and only goes to tcd.ie." })
-    ]),
-    el("div", { class: "body" }, [form, el("div", { class: "bar" }, [bar]), status, log]),
+    head("Get your past papers", "🔒 Your password stays in this browser and only goes to tcd.ie."),
+    el("div", { class: "body" }, [form, progress, againBtn]),
     el("div", { class: "foot" }, [
-      el("button", { class: "link", type: "button", text: "← Home · privacy & legal", onclick: function () { show("home"); } }),
+      el("button", { class: "link", type: "button", text: "← Privacy & help", onclick: function () { show("home"); } }),
       el("span", { class: "muted" }, [el("a", { href: REPO, target: "_blank", rel: "noopener", text: "v" + VERSION })])
     ])
   ]);
   panel.appendChild(home);
   panel.appendChild(main);
+  panel.addEventListener("keydown", function (e) { if (e.key === "Escape" && !running) hide(); });
 
   function show(which) {
     home.style.display = which === "home" ? "" : "none";
@@ -360,20 +415,27 @@
   function write(line) { log.textContent += line + "\n"; log.scrollTop = log.scrollHeight; }
   function setStatus(text, kind) { status.textContent = text; status.className = "status" + (kind ? " " + kind : ""); }
   function setProgress(frac) { bar.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + "%"; }
+  var running = false;
   function busy(on) {
-    downloadBtn.disabled = listBtn.disabled = on;
-    cancelBtn.disabled = !on;
-    [user, pass, modules].forEach(function (i) { i.disabled = on; });
+    running = on;
+    downloadBtn.hidden = listBtn.hidden = on;
+    cancelBtn.hidden = !on; cancelBtn.disabled = false;
+    [user, pass, modules, eye].forEach(function (i) { i.disabled = on; });
+    if (on) { progress.hidden = false; againBtn.hidden = true; }
   }
 
   // ---------------------------------------------------------------- run
   var cancelled = false;
-  cancelBtn.addEventListener("click", function () { cancelled = true; setStatus("Stopping after the current file…"); });
+  cancelBtn.addEventListener("click", function () { cancelled = true; cancelBtn.disabled = true; setStatus("Stopping after the current file…"); });
   listBtn.addEventListener("click", function () { run(true); });
   form.addEventListener("submit", function (ev) { ev.preventDefault(); run(false); });
+  againBtn.addEventListener("click", function () {
+    modules.value = ""; progress.hidden = true; againBtn.hidden = true; setProgress(0);
+    modules.focus();
+  });
 
   function friendly(err) {
-    if (err instanceof AuthError) return "Your username or password wasn't accepted. Check them and try again.";
+    if (err instanceof AuthError) return "Your username or password wasn't accepted.";
     if (err instanceof TypeError) return "Couldn't reach tcd.ie. Check your internet connection and try again.";
     return err && err.message ? err.message : "Something went wrong.";
   }
@@ -381,12 +443,14 @@
   function run(listOnly) {
     var u = user.value.trim(), p = pass.value;
     var queries = modules.value.split(",").map(function (q) { return q.trim(); }).filter(Boolean);
-    if (!u || !p) { setStatus("Enter your TCD username and password first.", "err"); (u ? pass : user).focus(); return; }
-    if (!queries.length) { setStatus("Type a module code (like BU1001) or a module name.", "err"); modules.focus(); return; }
+    [user, pass, modules].forEach(clearError);
+    if (!u) { fieldError(user, "Enter your TCD username."); return; }
+    if (!p) { fieldError(pass, "Enter your password."); return; }
+    if (!queries.length) { fieldError(modules, "Enter a module code like BU1001, or a module name."); return; }
 
     prefs.username = u; savePrefs(prefs);
-    cancelled = false; log.textContent = ""; setProgress(0.02); busy(true);
-    setStatus("Logging in and looking through every year's papers… ☕");
+    cancelled = false; log.textContent = ""; logBox.open = false; setProgress(0.02); busy(true);
+    setStatus("Logging in…");
     var get = makeClient(u, p), indexUrl = location.origin + INDEX_PATH;
 
     get(indexUrl)
@@ -399,6 +463,7 @@
         return urls.reduce(function (chain, url) {
           return chain.then(function () {
             if (cancelled) return;
+            setStatus("Checking " + years[url] + " (" + (i + 1) + " of " + urls.length + ")…");
             return get(url).then(function (r) { return r.text(); }).then(function (html) {
               entries = entries.concat(entriesFromPage(parse(html), url, years[url]));
             }).catch(function (e) {
@@ -425,17 +490,22 @@
         papers.sort(function (a, b) { return (a.code + a.year + a.url).localeCompare(b.code + b.year + b.url); });
 
         if (!papers.length) {
-          finish("No papers found. Try the module name instead of the code, or just part of it.", "err");
+          finish("No papers found.", "err");
+          fieldError(modules, "No module matched. Try the module name, or just part of it.");
           return;
         }
         if (listOnly) {
           papers.forEach(function (pp) { write(pp.code + "  " + pp.year + "  " + decodeURIComponent(pp.url.split("/").pop())); });
+          logBox.open = true;
           finish("Found " + papers.length + " paper(s). Press Download to save them.", "ok");
           return;
         }
         return downloadAll(get, papers, Object.keys(codes));
       })
-      .catch(function (err) { finish(friendly(err), "err"); });
+      .catch(function (err) {
+        finish(friendly(err), "err");
+        if (err instanceof AuthError) { fieldError(pass, "Not accepted. Check your username and password."); pass.select(); }
+      });
   }
 
   function downloadAll(get, papers, codes) {
@@ -443,6 +513,7 @@
     return papers.reduce(function (chain, pp) {
       return chain.then(function () {
         if (cancelled) return;
+        setStatus("Downloading " + (done + 1) + " of " + papers.length + "…");
         return sleep(done ? REQUEST_DELAY_MS : 0)
           .then(function () { return get(pp.url); })
           .then(function (r) { return r.arrayBuffer(); })
@@ -467,13 +538,17 @@
       var zipName = safeName("T Fetch - " + (codes.length <= 3 ? codes.join(" ") : codes.length + " modules")) + ".zip";
       saveBlob(makeZip(files), zipName);
       var msg = "🎉 Saved " + files.length + " paper(s) to “" + zipName + "” in your Downloads.";
-      if (failures) msg += " " + failures + " couldn't be downloaded.";
+      if (failures) msg += " " + failures + " couldn't be downloaded; see details.";
       if (cancelled) msg += " Stopped early.";
       finish(msg, failures ? "err" : "ok");
+      againBtn.hidden = false;
     });
   }
 
-  function finish(text, kind) { setStatus(text, kind); setProgress(kind === "ok" ? 1 : 0); busy(false); }
+  function finish(text, kind) {
+    setStatus(text, kind); setProgress(kind === "ok" ? 1 : 0); busy(false);
+    setTimeout(function () { (againBtn.hidden ? progress : againBtn).scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 0);
+  }
 
   // ---------------------------------------------------------------- start
   (document.body || document.documentElement).appendChild(host);

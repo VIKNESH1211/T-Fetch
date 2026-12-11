@@ -57,7 +57,7 @@
         "installUrl": "https://viknesh1211.github.io/T-Fetch/#add",
         "screenshot": "https://viknesh1211.github.io/T-Fetch/sidebar-main.png",
         "image": "https://viknesh1211.github.io/T-Fetch/og-image.png",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.2.0",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -189,7 +189,13 @@
     .bm:active { cursor: grabbing; }
     .bm .ico { width: 36px; height: 36px; border-radius: 50%; background: #1B1222; display: grid; place-items: center; font-size: 17px; }
     .drag-hint { color: var(--muted); font-size: 15px; }
-    .toast { margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: rgba(216, 242, 106, .10); border: 1px solid rgba(216, 242, 106, .3); color: var(--text); font-size: 15px; display: none; max-width: 560px; }
+    .up { display: inline-block; color: var(--lime); font-weight: 800; animation: nudge 1.6s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .kb-hint { margin: 14px 0 0; color: var(--faint); font-size: 14px; }
+    .kb-hint kbd { font-size: 12px; }
+    .device-note { margin: 16px 0 0; padding: 12px 16px; border-radius: 16px; background: rgba(201, 168, 245, .12); border: 1px solid rgba(201, 168, 245, .3); font-size: 15px; max-width: 560px; }
+    [hidden] { display: none !important; }
+    .toast { margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: rgba(216, 242, 106, .10); border: 1px solid rgba(216, 242, 106, .3); color: var(--text); font-size: 15px; max-width: 560px; }
     .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 30px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
     .trust li::before { content: "✓"; color: var(--lime); font-weight: 800; margin-right: 8px; }
 
@@ -305,9 +311,11 @@
       <p class="lead">T Fetch downloads every TCD past exam paper for your module, from every year, into one zip. It lives in your Chrome bookmarks bar and opens as a sidebar. Nothing to install.</p>
       <div class="cta">
         <a class="bm" id="bookmarklet" href="javascript:(function(){if(location.hostname!=='www.tcd.ie'){location.href='https://www.tcd.ie/academicregistry/exams/%23t-fetch';return}if(window.TFetch){window.TFetch.toggle();return}var s=document.createElement('script');s.src='https://viknesh1211.github.io/T-Fetch/tfetch.js?v='+Date.now();s.onerror=function(){alert('T Fetch could not load. Check your internet connection and try again.')};document.documentElement.appendChild(s)})();" title="Drag me to your bookmarks bar"><span class="ico" aria-hidden="true">📚</span>T Fetch</a>
-        <span class="drag-hint">⟵ Drag to your bookmarks bar</span>
+        <span class="drag-hint"><span class="up" aria-hidden="true">↑</span> Drag it up to your bookmarks bar</span>
       </div>
-      <div class="toast" id="toast" role="status">Almost! Don't click it here. <strong>Drag</strong> the button up to your bookmarks bar, then click it there.</div>
+      <p class="kb-hint" id="kb-hint">Can't see your bookmarks bar? Press <span id="kb"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd></span> to show it.</p>
+      <p class="device-note" id="device-note" hidden>📱 T Fetch works in <strong>Google Chrome on a laptop or desktop</strong>. Open this page there to add it.</p>
+      <div class="toast" id="toast" role="status" hidden>👆 Almost! Don't click it here. <strong>Drag</strong> the button up to your bookmarks bar, then click it there.</div>
       <ul class="trust">
         <li>Password stays in your browser</li>
         <li>Any course</li>
@@ -479,7 +487,17 @@
 <script>
   (function () {
     var bm = document.getElementById("bookmarklet"), toast = document.getElementById("toast");
-    bm.addEventListener("click", function (e) { e.preventDefault(); toast.style.display = "block"; });
+    bm.addEventListener("click", function (e) {
+      e.preventDefault(); toast.hidden = false;
+      toast.animate && toast.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 250 });
+    });
+    var ua = navigator.userAgent, isMac = /Mac/.test(navigator.platform || ua);
+    if (isMac) document.getElementById("kb").innerHTML = "<kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>B</kbd>";
+    var touchOnly = matchMedia("(hover: none) and (pointer: coarse)").matches;
+    var chrome = /Chrome\//.test(ua) && !/Edg\/|OPR\//.test(ua);
+    var note = document.getElementById("device-note");
+    if (touchOnly) { note.hidden = false; document.getElementById("kb-hint").hidden = true; }
+    else if (!chrome) { note.innerHTML = "💡 T Fetch is made for <strong>Google Chrome</strong>. It may work here too, but Chrome is the one we test."; note.hidden = false; }
     document.getElementById("copy").addEventListener("click", function () {
       navigator.clipboard.writeText(bm.getAttribute("href")).then(function () {
         document.getElementById("copied").textContent = "Copied. Paste it as the bookmark's URL.";
