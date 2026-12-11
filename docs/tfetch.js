@@ -573,7 +573,7 @@
     modules.value = carried;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
     show("main");
-    notice.textContent = "👋 You're on TCD now. " + (user.value ? "Enter your password" : "Enter your TCD login") + " and press Download.";
+    notice.textContent = "✅ Last step. Your module is filled in: " + (user.value ? "enter your password" : "enter your TCD username and password") + " and press Download.";
     notice.hidden = false;
   } else {
     show(prefs.skipHome ? "main" : "home");

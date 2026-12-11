@@ -38,6 +38,8 @@
     + '.h{color:rgba(245,238,248,.55);font-size:12px;margin-top:8px}'
     + '.go{display:block;width:100%;margin:0 0 20px;border:0;border-radius:999px;padding:15px;font:650 15px/1 ' + FONT + ';color:#1B1222;cursor:pointer;background:linear-gradient(135deg,#F1D9FF,#B79CFF);box-shadow:0 10px 30px rgba(183,156,255,.35)}'
     + '.go:hover{filter:brightness(1.06)}'
+    + '.w{display:flex;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(216,242,106,.10);border:1px solid rgba(216,242,106,.30);font-size:13px;line-height:1.45}'
+    + '.w b{color:#D8F26A}'
     + 'ol{list-style:none;margin:0;padding:0}'
     + 'li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:13px;color:rgba(245,238,248,.62)}'
     + 'li b{display:block;color:#F5EEF8;font-size:13px}'
@@ -91,7 +93,9 @@
   var hint = el('div', 'h', HINT);
   var go = el('button', 'go', 'Continue on TCD →');
   go.type = 'submit';
-  var form = el('form', '', '', [el('div', 'card', '', [label, input, hint]), go]);
+  var heads = el('div', 'w', '', [el('span', '', '\uD83D\uDC49'), el('div', '', '', [el('b', '', 'Two clicks, that\u2019s normal. '),
+    'This sidebar closes when TCD\u2019s page opens. Then click T Fetch in your bookmarks bar again to finish.'])]);
+  var form = el('form', '', '', [el('div', 'card', '', [label, input, hint]), heads, go]);
   function step(num, title, text, on) {
     return el('li', on ? 'on' : '', '', [el('span', 'n', String(num)), el('div', '', '', [el('b', '', title), text])]);
   }
@@ -107,9 +111,9 @@
       form,
       el('p', 't', 'How it works'),
       el('ol', '', '', [
-        step(1, 'Pick your module', 'Right here.', true),
-        step(2, 'Open TCD', 'T Fetch opens TCD’s exams page. Click T Fetch in your bookmarks bar once more.', false),
-        step(3, 'Log in and download', 'Type your TCD password in the sidebar. Every paper arrives as one zip.', false)
+        step(1, 'Pick your module', 'Right here, then press Continue on TCD.', true),
+        step(2, 'Click T Fetch again on TCD', 'TCD\u2019s exams page opens and this sidebar closes. Click T Fetch in your bookmarks bar once more.', false),
+        step(3, 'Log in and download', 'The sidebar reopens with your module filled in. Type your TCD password. Every paper arrives as one zip.', false)
       ])
     ]),
     el('div', 'f', '', ['🔒 Your password is only ever typed on tcd.ie. Unofficial and student-made. ', more])

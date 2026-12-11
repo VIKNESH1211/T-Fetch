@@ -51,12 +51,12 @@ That's it. It's made for Google Chrome on Mac, Windows and Linux, and always run
 
 ## How to download Trinity past papers
 
-1. Click **T Fetch** in your bookmarks bar. The sidebar opens right where you are.
+1. Click **T Fetch** in your bookmarks bar, on any page. The sidebar opens.
 2. Enter a **module code** (`BU1001`) or **module name** (`financial accounting`), then select **Continue on TCD**. Separate several modules with commas.
-3. TCD's exams page opens. Click **T Fetch** once more: your module is already filled in.
+3. TCD's exams page opens and the sidebar closes. **Click T Fetch again.** The sidebar comes back with your module filled in.
 4. Enter your **TCD username and web access password** and select **Download papers**. The search across all years takes about a minute.
 
-Already on a TCD page? One click opens the full sidebar straight away.
+> 👉 **You click T Fetch twice:** once to pick your module, and once more on TCD's page to log in. Browsers close the sidebar when the page changes, so this is expected. Already on a TCD page? Then it's just one click.
 
 Your papers arrive as one zip in your Downloads folder, with a folder per module:
 
