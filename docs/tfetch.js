@@ -2,16 +2,15 @@
  * T Fetch: Trinity College Dublin past papers, in one click.
  * Unofficial, student-made. https://github.com/VIKNESH1211/T-Fetch (GPL-3.0)
  *
- * Loaded by the "T Fetch" bookmark. On any other site it opens a sidebar that asks
- * which module you want, then continues on www.tcd.ie. There it logs in to the TCD
- * past papers pages with the details typed into it, and saves every paper for the
- * chosen modules as one zip. Your login is only ever typed and sent on www.tcd.ie,
- * and is never stored by T Fetch.
+ * Loaded by the "T Fetch" bookmark on www.tcd.ie (on other sites the bookmark itself
+ * asks which module you want, then opens TCD). It logs in to the TCD past papers
+ * pages with the details typed into it, and saves every paper for the chosen modules
+ * as one zip. Your login is only ever sent to www.tcd.ie, and is never stored.
  */
 (function () {
   "use strict";
 
-  var VERSION = "2.3.0";
+  var VERSION = "2.4.0";
   var INDEX_PATH = "/academicregistry/exams/past-papers/annual/";
   var REQUEST_DELAY_MS = 1000;
   var PREFS_KEY = "tfetch:prefs";
@@ -22,16 +21,15 @@
 
   var TCD_START = "https://www.tcd.ie/academicregistry/exams/";
   var HASH_KEY = "#t-fetch";
-  // On TCD the sidebar can log in and download. Anywhere else it can only ask which
-  // module you want, because browsers don't let one site read another's pages.
-  var onTCD = location.hostname === "www.tcd.ie" || (window.TFETCH_DEV === true && !window.TFETCH_OFFSITE);
+  // The sidebar can only read TCD's pages while it runs on TCD.
+  var onTCD = location.hostname === "www.tcd.ie" || window.TFETCH_DEV === true;
+  if (!onTCD) { location.href = TCD_START + HASH_KEY; return; }
   if (window.TFetch && window.TFetch.toggle) { window.TFetch.toggle(); return; }
 
-  // Module carried over from another site, as #t-fetch?m=BU1001,accounting (never any login details).
+  // Module carried over by the bookmark from another site, as #t-fetch=BU1001%2C%20accounting
+  // (never any login details). TCD's site breaks on a "?" in the hash, so there is none.
   function carriedModules() {
-    var h = location.hash;
-    if (h.indexOf(HASH_KEY) !== 0) return "";
-    var m = /[?&]m=([^&]*)/.exec(h);
+    var m = /^#t-fetch=(.+)$/.exec(location.hash);
     try { return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return ""; }
   }
 
@@ -60,11 +58,9 @@
 
   // ---------------------------------------------------------------- prefs
   function loadPrefs() {
-    if (!onTCD) return {};
     try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) { return {}; }
   }
   function savePrefs(p) {
-    if (!onTCD) return; // never write to another site's storage
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) { /* private mode */ }
   }
 
@@ -276,7 +272,6 @@
     ".eye:hover{background:rgba(255,255,255,.16)}.eye:focus-visible{outline:2px solid #D8F26A;outline-offset:2px}",
     "input[aria-invalid=true]{border-color:#FF9DB0;box-shadow:0 0 0 4px rgba(255,157,176,.14)}",
     ".ferr{color:#FF9DB0;font-size:12px;font-weight:600;margin-top:7px}.ferr:empty{display:none}",
-    ".center{text-align:center;max-width:320px}",
     ".notice{margin-bottom:12px;padding:12px 14px;border-radius:16px;background:rgba(216,242,106,.10);border:1px solid rgba(216,242,106,.28);font-size:13px;font-weight:600}",
     ".actions{display:grid;gap:12px;justify-items:center;margin:4px 0 16px}",
     ".wide{width:100%;padding:15px 18px;font-size:15px}",
@@ -412,57 +407,15 @@
       el("span", { class: "muted" }, [el("a", { href: REPO, target: "_blank", rel: "noopener", text: "v" + VERSION })])
     ])
   ]);
-  // view used on any site other than TCD
-  var offModules = el("input", { type: "text", placeholder: "BU1001 or financial accounting", spellcheck: "false", autocomplete: "off" });
-  var offForm = el("form", { novalidate: "" }, [
-    el("div", { class: "card" }, [
-      el("h2", null, [el("span", { class: "n", text: "1" }), "Which module?"]),
-      field("Module code or name", offModules, "Several modules? Separate them with commas.")
-    ]),
-    el("div", { class: "actions" }, [
-      el("button", { class: "btn primary wide", type: "submit", text: "Continue on TCD →" }),
-      el("div", { class: "hint center", text: "TCD's exams page opens. Click T Fetch in your bookmarks bar once more, enter your password, and your papers download." })
-    ])
-  ]);
-  offForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var q = offModules.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ");
-    if (!q) { fieldError(offModules, "Enter a module code like BU1001, or a module name."); return; }
-    location.href = TCD_START + HASH_KEY + "?m=" + encodeURIComponent(q);
-  });
-  var away = el("div", { class: "view" }, [
-    head("Hey Trinity folks 👋", "Every past paper for your module, from every year, in one zip. For any course."),
-    el("div", { class: "body" }, [
-      offForm,
-      el("div", { class: "card trust" }, TRUST.map(function (t) {
-        return el("div", { class: "tr" }, [el("span", { class: "e", "aria-hidden": "true", text: t[0] }), el("div", null, [el("b", { text: t[1] }), el("span", { text: t[2] })])]);
-      })),
-      el("details", { class: "card more" }, [
-        el("summary", { text: "Read the full privacy, legal and staff notes" }),
-        el("h3", { text: "🔐 Your privacy" }), list(PRIVACY),
-        el("h3", { text: "⚖️ Legal and fair use" }), list(LEGAL),
-        el("h3", { text: "🎓 A note for Trinity staff" }),
-        el("div", { class: "staff" }, [STAFF_BEFORE, el("a", { href: "mailto:" + CONTACT + "?subject=T%20Fetch", text: CONTACT }), STAFF_AFTER])
-      ])
-    ]),
-    el("div", { class: "foot" }, [
-      el("span", { class: "muted", text: "Your login is only ever typed on tcd.ie." }),
-      el("span", { class: "muted" }, [el("a", { href: REPO, target: "_blank", rel: "noopener", text: "v" + VERSION })])
-    ])
-  ]);
-
   panel.appendChild(home);
   panel.appendChild(main);
-  panel.appendChild(away);
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape" && !running) hide(); });
 
   function show(which) {
     home.style.display = which === "home" ? "" : "none";
     main.style.display = which === "main" ? "" : "none";
-    away.style.display = which === "away" ? "" : "none";
     Array.prototype.forEach.call(panel.querySelectorAll(".body"), function (b) { b.scrollTop = 0; });
     if (which === "main") setTimeout(function () { (user.value ? (pass.value ? modules : pass) : user).focus(); }, 50);
-    if (which === "away") setTimeout(function () { offModules.focus(); }, 50);
   }
   function hide() { panel.classList.add("hidden"); }
   function open() { panel.classList.remove("hidden"); }
@@ -608,10 +561,8 @@
 
   // ---------------------------------------------------------------- start
   (document.body || document.documentElement).appendChild(host);
-  var carried = onTCD ? carriedModules() : "";
-  if (!onTCD) {
-    show("away");
-  } else if (carried) {
+  var carried = carriedModules();
+  if (carried) {
     modules.value = carried;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
     show("main");
