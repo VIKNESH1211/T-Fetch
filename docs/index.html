@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Trinity College Dublin Past Papers: Download All TCD Exam Papers | T Fetch</title>
+  <meta name="description" content="Download every Trinity College Dublin (TCD) past exam paper for your module, from every year, in one click. Free, unofficial desktop app for Mac and Windows. Your login stays on your laptop.">
+  <meta name="keywords" content="Trinity College Dublin past papers, TCD past papers, TCD exam papers, Trinity past exam papers, TCD annual exam papers, Trinity College past papers download">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://viknesh1211.github.io/T-Fetch/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="T Fetch">
+  <meta property="og:title" content="T Fetch: Download Trinity College Dublin Past Papers in One Click">
+  <meta property="og:description" content="Every TCD past exam paper for your module, from every year, in one folder. Free and unofficial, for Mac and Windows.">
+  <meta property="og:url" content="https://viknesh1211.github.io/T-Fetch/">
+  <meta property="og:image" content="https://viknesh1211.github.io/T-Fetch/screenshot.png">
+  <meta property="og:image:alt" content="T Fetch downloading Trinity College Dublin past papers">
+  <meta property="og:locale" content="en_IE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="T Fetch: Download Trinity College Dublin Past Papers">
+  <meta name="twitter:description" content="Every TCD past exam paper for your module, from every year, in one click.">
+  <meta name="twitter:image" content="https://viknesh1211.github.io/T-Fetch/screenshot.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "T Fetch",
+    "alternateName": "T Fetch: Trinity College Dublin Past Papers Downloader",
+    "description": "Free, unofficial desktop app that downloads every Trinity College Dublin (TCD) annual past exam paper for a module, from every year, using the student's own TCD login.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "macOS, Windows",
+    "url": "https://viknesh1211.github.io/T-Fetch/",
+    "downloadUrl": "https://github.com/VIKNESH1211/T-Fetch/releases/latest",
+    "screenshot": "https://viknesh1211.github.io/T-Fetch/screenshot.png",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "audience": { "@type": "EducationalAudience", "educationalRole": "student" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where can I find Trinity College Dublin past papers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "TCD publishes annual past exam papers on its website, behind the college login, with a separate page for each academic year. T Fetch logs in with your own TCD account and downloads every paper for your module from all of those pages at once." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is T Fetch an official Trinity College Dublin app?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. T Fetch is an independent, student-made tool. It is not affiliated with or endorsed by Trinity College Dublin." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my TCD password safe?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Your login is only ever sent to www.tcd.ie over HTTPS. If you choose Remember me, it is stored in your computer's own password manager (Keychain on macOS, Credential Manager on Windows). T Fetch has no servers, tracking or analytics." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which courses does T Fetch work for?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Any course whose annual past papers are on the TCD past papers site, including Business, Law, Medicine, Engineering, Science and Arts. Search by module code or module name." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is T Fetch free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. T Fetch is free and open source under the GPL-3.0 licence, for macOS and Windows." }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F4F6FB; --card: #FFFFFF; --border: #E3E7F0; --text: #1F2433; --muted: #5E6478;
+      --primary: #5B5BD6; --primary-dark: #4646B8; --soft: #ECECFD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--primary); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header.hero { background: var(--primary); color: #fff; padding: 64px 0 72px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.5px; }
+    .hero p.lead { font-size: 20px; color: #E2E3FC; max-width: 720px; margin: 0 0 32px; }
+    .eyebrow { text-transform: uppercase; font-size: 13px; letter-spacing: 1.5px; color: #C9CAF8; margin: 0 0 12px; font-weight: 600; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 700;
+      text-decoration: none; font-size: 17px;
+    }
+    .btn-primary { background: #fff; color: var(--primary); }
+    .btn-primary:hover { background: var(--soft); }
+    .btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.55); }
+    .btn-ghost:hover { border-color: #fff; }
+    .small { font-size: 14px; color: #C9CAF8; margin-top: 14px; }
+    .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: -40px; }
+    .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(31,36,51,.12); background: #fff; }
+    section { padding: 56px 0 8px; }
+    h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -0.3px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .num { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--primary); font-weight: 700; align-items: center; justify-content: center; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: var(--soft); font-size: 15px; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: var(--soft); padding: 2px 6px; border-radius: 5px; font-size: 15px; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+    ul.notes { padding-left: 20px; }
+    ul.notes li { margin-bottom: 8px; }
+    .staff { background: var(--soft); border: 1px solid #D6D6FA; border-radius: 12px; padding: 22px 24px; }
+    footer { padding: 48px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+    @media (max-width: 760px) {
+      .grid, .shots { grid-template-columns: minmax(0, 1fr); }
+      th, td { padding: 12px; }
+      td code { word-break: break-all; }
+      .shots { margin-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">For Trinity College Dublin students</p>
+    <h1>Trinity College Dublin past papers, downloaded in one click</h1>
+    <p class="lead">T Fetch collects every TCD past exam paper for your module, from every year, into one tidy folder. Free for Mac and Windows, for any course.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://github.com/VIKNESH1211/T-Fetch/releases/latest">Download T Fetch</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+    <p class="small">Unofficial and student-made. Your login stays on your laptop.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="shots">
+    <img src="home.png" alt="T Fetch home screen" width="660" height="720" loading="lazy">
+    <img src="screenshot.png" alt="T Fetch downloading Trinity College Dublin past papers for a module" width="660" height="720" loading="lazy">
+  </div>
+
+  <section id="how">
+    <h2>How to download TCD past papers with T Fetch</h2>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>Log in once</h3><p>Enter your TCD username and password. Choose Remember me to skip this next time.</p></div>
+      <div class="card"><span class="num">2</span><h3>Pick your module</h3><p>Type the module code, like <code>BU1001</code>, or its name, like <code>financial accounting</code>.</p></div>
+      <div class="card"><span class="num">3</span><h3>Get every year</h3><p>Every annual past paper is saved to your computer, named by year, one folder per module.</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <table>
+      <tr><th>Your computer</th><th>File on the release page</th></tr>
+      <tr><td>Mac with Apple chip (M1, M2, M3, M4 …)</td><td><code>T-Fetch-mac-apple-silicon.zip</code></td></tr>
+      <tr><td>Mac with Intel chip</td><td><code>T-Fetch-mac-intel.zip</code></td></tr>
+      <tr><td>Windows 10 or 11</td><td><code>T-Fetch-windows.exe</code></td></tr>
+    </table>
+    <p>Get them from the <a href="https://github.com/VIKNESH1211/T-Fetch/releases/latest">latest release</a>. On first launch, macOS asks you to confirm under <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>; Windows asks under <strong>More info → Run anyway</strong>.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details open>
+      <summary>Where can I find Trinity College Dublin past papers?</summary>
+      <p>TCD publishes annual past exam papers on its website, behind the college login, with a separate page for each academic year. T Fetch logs in with your own TCD account and downloads every paper for your module from all of those pages at once.</p>
+    </details>
+    <details>
+      <summary>Is T Fetch an official Trinity College Dublin app?</summary>
+      <p>No. T Fetch is an independent, student-made tool. It is not affiliated with or endorsed by Trinity College Dublin.</p>
+    </details>
+    <details>
+      <summary>Is my TCD password safe?</summary>
+      <p>Your login is only ever sent to www.tcd.ie over HTTPS. If you choose Remember me, it is stored in your computer's own password manager (Keychain on macOS, Credential Manager on Windows). T Fetch has no servers, tracking or analytics.</p>
+    </details>
+    <details>
+      <summary>Which courses does T Fetch work for?</summary>
+      <p>Any course whose annual past papers are on the TCD past papers site, including Business, Law, Medicine, Engineering, Science and Arts. Search by module code or module name.</p>
+    </details>
+    <details>
+      <summary>Is T Fetch free?</summary>
+      <p>Yes. T Fetch is free and open source under the GPL-3.0 licence, for macOS and Windows.</p>
+    </details>
+  </section>
+
+  <section id="legal">
+    <h2>Privacy and fair use</h2>
+    <ul class="notes">
+      <li><strong>Unofficial.</strong> T Fetch is not affiliated with, endorsed by or supported by Trinity College Dublin.</li>
+      <li><strong>No special access.</strong> It downloads only papers your own TCD account can already open in a browser.</li>
+      <li><strong>Copyright.</strong> Past exam papers are © Trinity College Dublin. Use them for personal study only, and do not re-upload or publicly share them.</li>
+      <li><strong>Responsible use.</strong> One file at a time, with a pause between requests, in line with TCD's IT acceptable use policy.</li>
+      <li><strong>Privacy.</strong> No personal data is collected by the developer. Your TCD login is governed by <a href="https://www.tcd.ie/privacy/">Trinity's privacy policy</a>.</li>
+    </ul>
+  </section>
+
+  <section id="staff">
+    <div class="staff">
+      <h2>A note for Trinity College Dublin staff</h2>
+      <p>T Fetch is a student project that automates what students already do by hand: logging in and downloading past papers one at a time, with their own credentials and paced requests. If you have any concerns, or would like anything changed or the project taken down, please email <a href="mailto:viknesh.datasci@gmail.com">viknesh.datasci@gmail.com</a>. Requests will be answered promptly and acted on.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/VIKNESH1211/T-Fetch/releases/latest">Download</a> · <a href="https://github.com/VIKNESH1211/T-Fetch">Source code on GitHub</a> · <a href="https://github.com/VIKNESH1211/T-Fetch/issues">Report a problem</a></p>
+    <p>T Fetch is free software under the GPL-3.0 licence. Not affiliated with Trinity College Dublin.</p>
+  </div>
+</footer>
+
+</body>
+</html>

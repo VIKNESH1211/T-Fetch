@@ -63,7 +63,8 @@ src/tfetch/
   notices.py      home-screen text: steps, privacy, legal, staff contact
 packaging/app_entry.py          PyInstaller entry point
 .github/workflows/release.yml   builds the Mac and Windows apps
-docs/                           README screenshots
+docs/                           website (GitHub Pages): index.html, sitemap.xml, robots.txt,
+                                README screenshots, and SEO.md (search checklist)
 ```
 
 When you change the privacy, legal or staff text, update both `notices.py` (the app) and the main `README.md`.
