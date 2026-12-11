@@ -1,0 +1,13 @@
+{
+  "name": "T Fetch: Trinity College Dublin Past Papers",
+  "short_name": "T Fetch",
+  "start_url": "/T-Fetch/",
+  "scope": "/T-Fetch/",
+  "display": "browser",
+  "background_color": "#160F1C",
+  "theme_color": "#160F1C",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

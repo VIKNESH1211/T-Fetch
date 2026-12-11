@@ -11,6 +11,9 @@ docs/
   index.html         website, with the drag-to-bookmarks button (the loader)
   tfetch.js          the sidebar: UI, TCD login, module search, zip download
   sidebar-*.png      screenshots used by the README and website
+  og-image.png       social share preview (1200×630)
+  favicon.svg, apple-touch-icon.png, site.webmanifest
+  404.html           not-found page
   sitemap.xml        for search engines
   robots.txt
   .nojekyll          serve files as-is on GitHub Pages
