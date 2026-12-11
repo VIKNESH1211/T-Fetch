@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfetch"
+dynamic = ["version"]
+description = "Download Trinity College Dublin annual past exam papers by module."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "keyring>=24",
+    "platformdirs>=3",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5"]
+build = ["pyinstaller>=6"]
+
+[project.scripts]
+tfetch = "tfetch.cli:main"
+
+[project.gui-scripts]
+tfetch-app = "tfetch.gui:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tfetch.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

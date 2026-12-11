@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+past_papers/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.part
+*.spec
+.DS_Store
