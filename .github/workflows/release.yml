@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             asset: T-Fetch-mac-apple-silicon.zip
-          - os: macos-13
+          - os: macos-15-intel
             asset: T-Fetch-mac-intel.zip
           - os: windows-latest
             asset: T-Fetch-windows.exe
