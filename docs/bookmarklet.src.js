@@ -28,24 +28,17 @@
     + '.x{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#F5EEF8;font-size:13px;cursor:pointer}'
     + '.x:hover{background:rgba(255,255,255,.16)}'
     + '.bd{flex:1;overflow:auto;padding:22px 20px}'
-    + 'h1{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.4px}'
-    + '.s{margin:0 0 20px;color:rgba(245,238,248,.66);font-size:13px}'
-    + '.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:22px;padding:18px;margin-bottom:14px}'
-    + 'label{display:block;font-weight:650;font-size:15px;margin:0 0 10px}'
-    + 'input{width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;font:inherit;color:#F5EEF8;background:rgba(10,6,14,.5);outline:none}'
+    + '.bd{padding-top:40px}'
+    + 'label{display:block;margin:0 0 16px;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.5px}'
+    + 'input{width:100%;padding:15px 18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;font:inherit;font-size:16px;color:#F5EEF8;background:rgba(10,6,14,.5);outline:none}'
+    + 'input::placeholder{color:rgba(245,238,248,.38)}'
     + 'input:focus{border-color:#C9A8F5;box-shadow:0 0 0 4px rgba(201,168,245,.18)}'
-    + 'input.e{border-color:#FF9DB0}.m{color:#FF9DB0;font-weight:600}'
-    + '.h{color:rgba(245,238,248,.55);font-size:12px;margin-top:8px}'
-    + '.go{display:block;width:100%;margin:0 0 20px;border:0;border-radius:999px;padding:15px;font:650 15px/1 ' + FONT + ';color:#1B1222;cursor:pointer;background:linear-gradient(135deg,#F1D9FF,#B79CFF);box-shadow:0 10px 30px rgba(183,156,255,.35)}'
+    + 'input.e{border-color:#FF9DB0}'
+    + '.h{min-height:18px;color:rgba(245,238,248,.5);font-size:12px;margin:10px 2px 22px}.m{color:#FF9DB0;font-weight:600}'
+    + '.go{display:block;width:100%;border:0;border-radius:20px;padding:16px 18px;text-align:center;cursor:pointer;color:#1B1222;font-family:' + FONT + ';background:linear-gradient(135deg,#F1D9FF,#B79CFF);box-shadow:0 10px 30px rgba(183,156,255,.35)}'
     + '.go:hover{filter:brightness(1.06)}'
-    + '.w{display:flex;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(216,242,106,.10);border:1px solid rgba(216,242,106,.30);font-size:13px;line-height:1.45}'
-    + '.w b{color:#D8F26A}'
-    + 'ol{list-style:none;margin:0;padding:0}'
-    + 'li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:13px;color:rgba(245,238,248,.62)}'
-    + 'li b{display:block;color:#F5EEF8;font-size:13px}'
-    + '.n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#F5EEF8}'
-    + 'li.on .n{background:#D8F26A;border-color:#D8F26A;color:#1B1222}'
-    + '.t{font-size:12px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase;color:#C9A8F5;margin:0 0 6px}'
+    + '.go b{display:block;font-size:16px;font-weight:700}'
+    + '.go span{display:block;margin-top:4px;font-size:12px;font-weight:500;opacity:.72}'
     + '.f{padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);color:rgba(245,238,248,.55);font-size:12px}'
     + 'a{color:#E2C7FF}'
     + 'button:focus-visible{outline:2px solid #D8F26A;outline-offset:2px}';
@@ -89,34 +82,19 @@
   input.spellcheck = false;
   var label = el('label', '', 'Which module?');
   label.htmlFor = 'tf-m';
-  var HINT = 'A module code or name. Several? Separate them with commas.';
+  var HINT = 'Code or name. Several? Use commas.';
   var hint = el('div', 'h', HINT);
-  var go = el('button', 'go', 'Continue on TCD →');
+  var go = el('button', 'go', '', [el('b', '', 'Continue on TCD \u2192'), el('span', '', 'Once TCD opens, click the T Fetch bookmark again')]);
   go.type = 'submit';
-  var heads = el('div', 'w', '', [el('span', '', '\uD83D\uDC49'), el('div', '', '', [el('b', '', 'Two clicks, that\u2019s normal. '),
-    'This sidebar closes when TCD\u2019s page opens. Then click T Fetch in your bookmarks bar again to finish.'])]);
-  var form = el('form', '', '', [el('div', 'card', '', [label, input, hint]), heads, go]);
-  function step(num, title, text, on) {
-    return el('li', on ? 'on' : '', '', [el('span', 'n', String(num)), el('div', '', '', [el('b', '', title), text])]);
-  }
-  var more = el('a', '', 'Privacy and legal');
+  var form = el('form', '', '', [label, input, hint, go]);
+  var more = el('a', '', 'Privacy');
   more.href = SITE + '#privacy';
   more.target = '_blank';
   more.rel = 'noopener';
   var panel = el('div', 'p', '', [
     el('div', 'tb', '', [el('span', 'b', '', [el('span', 'd', 'T'), 'T Fetch']), close]),
-    el('div', 'bd', '', [
-      el('h1', '', 'Hey Trinity folks 👋'),
-      el('p', 's', 'Every past paper for your module, from every year, in one zip.'),
-      form,
-      el('p', 't', 'How it works'),
-      el('ol', '', '', [
-        step(1, 'Pick your module', 'Right here, then press Continue on TCD.', true),
-        step(2, 'Click T Fetch again on TCD', 'TCD\u2019s exams page opens and this sidebar closes. Click T Fetch in your bookmarks bar once more.', false),
-        step(3, 'Log in and download', 'The sidebar reopens with your module filled in. Type your TCD password. Every paper arrives as one zip.', false)
-      ])
-    ]),
-    el('div', 'f', '', ['🔒 Your password is only ever typed on tcd.ie. Unofficial and student-made. ', more])
+    el('div', 'bd', '', [form]),
+    el('div', 'f', '', ['\uD83D\uDD12 Your password is only typed on tcd.ie. ', more])
   ]);
   panel.setAttribute('role', 'complementary');
   panel.setAttribute('aria-label', 'T Fetch');
@@ -140,7 +118,7 @@
     if (!q) {
       input.classList.add('e');
       hint.className = 'h m';
-      hint.textContent = 'Enter a module code like BU1001, or a module name.';
+      hint.textContent = 'Type a module code or name first.';
       input.focus();
       return;
     }
