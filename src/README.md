@@ -63,11 +63,20 @@ src/tfetch/
   notices.py      home-screen text: steps, privacy, legal, staff contact
 packaging/app_entry.py          PyInstaller entry point
 .github/workflows/release.yml   builds the Mac and Windows apps
-docs/                           website (GitHub Pages): index.html, sitemap.xml, robots.txt,
-                                and README screenshots
+docs/tfetch.js                  the browser sidebar, loaded by the T Fetch bookmark on www.tcd.ie
+docs/                           website (GitHub Pages): index.html with the bookmark button,
+                                sitemap.xml, robots.txt and screenshots
 ```
 
 When you change the privacy, legal or staff text, update both `notices.py` (the app) and the main `README.md`.
+
+## The browser sidebar
+
+`docs/tfetch.js` is plain JavaScript with no build step. The bookmark on the website is a tiny loader: on `www.tcd.ie` it loads the latest `tfetch.js` from GitHub Pages; anywhere else it opens TCD's public exams page first. The sidebar runs on TCD's own origin, so it can read the past papers pages by sending the student's login in an `Authorization` header, and saves the papers as one zip. It uses the same matching rules as the CLI (`catalog.py`).
+
+To try it without the real site, serve a mock of the TCD pages on `localhost`, set `window.TFETCH_DEV = true` in the page, then load `tfetch.js`.
+
+GitHub Pages must be on (Settings → Pages → `main`, `/docs`) for the bookmark to work.
 
 ## Building the app
 

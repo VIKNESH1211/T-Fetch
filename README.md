@@ -2,24 +2,24 @@
 
 <p align="center">
   <strong>Download every TCD past exam paper for your module, from every year, in one click.</strong><br>
-  A free, unofficial desktop app for Trinity College Dublin students, for any course.
+  Free and unofficial, for any course. Nothing to install: it opens as a sidebar right in your browser.
 </p>
 
 <p align="center">
-  <a href="https://github.com/VIKNESH1211/T-Fetch/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20T%20Fetch-Mac%20%26%20Windows-5B5BD6?style=for-the-badge&logo=github&logoColor=white" alt="Download T Fetch for Mac and Windows" height="48">
+  <a href="https://viknesh1211.github.io/T-Fetch/#add">
+    <img src="https://img.shields.io/badge/Add%20T%20Fetch%20to%20your%20browser-Free-5B5BD6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add T Fetch to your browser" height="48">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/VIKNESH1211/T-Fetch/releases/latest"><img src="https://img.shields.io/github/v/release/VIKNESH1211/T-Fetch?label=latest%20version&color=5B5BD6" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="Platforms: macOS and Windows">
+  <img src="https://img.shields.io/badge/works%20in-Chrome%20%7C%20Edge%20%7C%20Firefox%20%7C%20Safari-lightgrey" alt="Works in Chrome, Edge, Firefox and Safari">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
 </p>
 
 <p align="center">
-  <img src="docs/home.png" alt="T Fetch home screen" width="49%">
-  <img src="docs/screenshot.png" alt="T Fetch downloading Trinity College Dublin past papers" width="49%">
+  <img src="docs/sidebar-home.png" alt="T Fetch sidebar welcome screen" width="38%">
+  &nbsp;
+  <img src="docs/sidebar-main.png" alt="T Fetch sidebar downloading Trinity College Dublin past papers" width="38%">
 </p>
 
 ---
@@ -28,68 +28,57 @@
 
 Finding **Trinity College Dublin past papers** usually means logging in to the TCD website again and again, opening each academic year's page and downloading every exam paper by hand.
 
-**T Fetch** does this for you. Enter your TCD login and a module code or name, and it collects every **TCD annual past exam paper** for that module, across all available years, into one organised folder on your computer.
+**T Fetch** does this for you. It lives in your browser's bookmarks bar and opens as a sidebar. Enter your TCD login and a module code or name, and it collects every **TCD annual past exam paper** for that module, across all available years, into one zip.
 
 - **Any course:** Business, Law, Medicine, Engineering, Science, Arts and more
 - **Search by code or name:** `BU1001` or `financial accounting`
 - **Every year at once:** papers are named by year and grouped by module
-- **Private by design:** your login stays on your laptop and is only sent to `tcd.ie`
+- **Nothing to install:** no app, no extension, no security warnings, and it updates itself
+- **Private by design:** your password stays in your browser and is only sent to `tcd.ie`
 - **Free and open source:** no accounts, ads or tracking
 
 ---
 
-## Download and install
+## Add T Fetch to your browser
 
-**[Download the latest version](https://github.com/VIKNESH1211/T-Fetch/releases/latest)** and choose the file for your computer:
+1. Open the **[T Fetch website](https://viknesh1211.github.io/T-Fetch/#add)**.
+2. Show your bookmarks bar: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>B</kbd> on Mac, <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>B</kbd> on Windows.
+3. Drag the **📚 T Fetch** button onto your bookmarks bar.
 
-| Computer                                | File                                    |
-|-----------------------------------------|-----------------------------------------|
-| Mac with Apple chip (M1, M2, M3, M4 …)  | `T-Fetch-mac-apple-silicon.zip`         |
-| Mac with Intel chip                     | `T-Fetch-mac-intel.zip`                 |
-| Windows 10 or 11                        | `T-Fetch-windows.exe`                   |
-
-To check your Mac, open the Apple menu → **About This Mac**. "Chip: Apple M…" means Apple chip.
-
-**Mac:** open the zip and drag **T Fetch** into Applications.
-**Windows:** save the `.exe` anywhere, for example your Desktop.
-
-**First launch.** T Fetch is not distributed through an app store, so your computer asks for confirmation the first time:
-
-- **macOS:** open **System Settings → Privacy & Security**, scroll down and select **Open Anyway**.
-- **Windows:** on the "Windows protected your PC" message, select **More info → Run anyway**.
-
-This is only needed once.
+That's it. It works in Chrome, Edge, Firefox and Safari on Mac, Windows and Linux, and always runs the latest version.
 
 ---
 
 ## How to download Trinity past papers
 
-1. Open T Fetch and select **Get started**.
-2. Enter your **TCD username and password**. Select **Remember me** to skip this step next time.
+1. Click **T Fetch** in your bookmarks bar. If you're not on TCD's website, it takes you to TCD's exams page; click it once more and the sidebar opens.
+2. Select **Get started**, then enter your **TCD username and web access password**.
 3. Enter a **module code** (`BU1001`) or **module name** (`financial accounting`). Separate several modules with commas.
-4. Select **Download papers**. The search across all years takes about a minute, and the folder opens when it finishes.
+4. Select **Download papers**. The search across all years takes about a minute.
 
-Papers are saved to **Documents → T Fetch**, in one folder per module:
+Your papers arrive as one zip in your Downloads folder, with a folder per module:
 
 ```
-T Fetch/
+T Fetch - BU1001.zip
 └── BU1001/
     ├── 2021-22 BU1001.pdf
     ├── 2022-23 BU1001.pdf
     └── 2023-24 BU1001.pdf
 ```
 
-Running T Fetch again later downloads only new papers.
-
 **Troubleshooting.** If no papers are found, try the module name, or part of it (`accounting`). If your login is not accepted, check it and try again; T Fetch stops after one attempt, so it cannot lock your account.
+
+**Prefer a desktop app?** The [Mac and Windows apps](https://github.com/VIKNESH1211/T-Fetch/releases/latest) are still available. Your computer will warn you the first time because they aren't from an app store: on macOS, press **Done**, then go to **System Settings → Privacy & Security → Open Anyway**; on Windows, select **More info → Run anyway**.
 
 ---
 
 ## Privacy
 
-- Your login is sent only to `www.tcd.ie`, over a secure (HTTPS) connection, the same way a browser logs in. T Fetch refuses to send it anywhere else.
-- With **Remember me**, your password is stored in your operating system's password manager (**Keychain** on macOS, **Credential Manager** on Windows), never in a plain file. **Forget my login** removes it.
-- T Fetch has no analytics, tracking, accounts or servers. The developer never receives your login, your downloads or any other information about you, so no personal data is processed by the developer. Your TCD login is governed by [Trinity's privacy policy](https://www.tcd.ie/privacy/).
+- **Your password stays in your browser.** T Fetch runs inside TCD's own website, and your login is sent only to `www.tcd.ie`, over HTTPS. It refuses to send it anywhere else.
+- **Nothing is stored.** T Fetch never saves your password. Your browser may offer to save it in its own password manager; that's your choice. T Fetch remembers only your username and whether to skip the welcome screen, in your browser.
+- **No tracking.** T Fetch has no analytics, accounts or servers. The developer never receives your login, your downloads or any other information about you, so no personal data is processed by the developer.
+- **Where the code comes from.** The bookmark loads the T Fetch code from GitHub Pages each time you open it. GitHub sees that like any website visit, but never your login. The code is open source in this repository.
+- Your TCD login itself is governed by [Trinity's privacy policy](https://www.tcd.ie/privacy/).
 
 ## Legal and fair use
 
@@ -108,8 +97,7 @@ If you have any concerns, or would like anything changed or the project taken do
 ---
 
 <p align="center">
-  <a href="https://github.com/VIKNESH1211/T-Fetch/releases/latest"><strong>Download T Fetch</strong></a> ·
-  <a href="https://viknesh1211.github.io/T-Fetch/">Website</a> ·
+  <a href="https://viknesh1211.github.io/T-Fetch/#add"><strong>Add T Fetch to your browser</strong></a> ·
   <a href="src/README.md">Developer guide</a> ·
   <a href="https://github.com/VIKNESH1211/T-Fetch/issues">Report a problem</a>
 </p>
