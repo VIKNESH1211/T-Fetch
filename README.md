@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/works%20in-Chrome%20%7C%20Edge%20%7C%20Firefox%20%7C%20Safari-lightgrey" alt="Works in Chrome, Edge, Firefox and Safari">
+  <img src="https://img.shields.io/badge/works%20in-Google%20Chrome-lightgrey?logo=googlechrome&logoColor=white" alt="Works in Google Chrome">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
 </p>
 
@@ -45,7 +45,7 @@ Finding **Trinity College Dublin past papers** usually means logging in to the T
 2. Show your bookmarks bar: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>B</kbd> on Mac, <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>B</kbd> on Windows.
 3. Drag the **📚 T Fetch** button onto your bookmarks bar.
 
-That's it. It works in Chrome, Edge, Firefox and Safari on Mac, Windows and Linux, and always runs the latest version.
+That's it. It's made for Google Chrome on Mac, Windows and Linux, and always runs the latest version.
 
 ---
 
@@ -67,8 +67,6 @@ T Fetch - BU1001.zip
 ```
 
 **Troubleshooting.** If no papers are found, try the module name, or part of it (`accounting`). If your login is not accepted, check it and try again; T Fetch stops after one attempt, so it cannot lock your account.
-
-**Prefer a desktop app?** The [Mac and Windows apps](https://github.com/VIKNESH1211/T-Fetch/releases/latest) are still available. Your computer will warn you the first time because they aren't from an app store: on macOS, press **Done**, then go to **System Settings → Privacy & Security → Open Anyway**; on Windows, select **More info → Run anyway**.
 
 ---
 
@@ -98,7 +96,7 @@ If you have any concerns, or would like anything changed or the project taken do
 
 <p align="center">
   <a href="https://viknesh1211.github.io/T-Fetch/#add"><strong>Add T Fetch to your browser</strong></a> ·
-  <a href="src/README.md">Developer guide</a> ·
+  <a href="DEVELOPING.md">Developer guide</a> ·
   <a href="https://github.com/VIKNESH1211/T-Fetch/issues">Report a problem</a>
 </p>
 

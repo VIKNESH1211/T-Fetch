@@ -57,7 +57,7 @@
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) { /* private mode */ }
   }
 
-  // ---------------------------------------------------------------- matching (same rules as the CLI)
+  // ---------------------------------------------------------------- matching: code, PREFIX* or words from the module name
   function normalise(s) {
     return (s.toLowerCase().replace(/&/g, " and ").match(/[a-z0-9]+/g) || []).join(" ");
   }
