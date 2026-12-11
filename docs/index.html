@@ -65,6 +65,17 @@
         "codeRepository": "https://github.com/VIKNESH1211/T-Fetch"
       },
       {
+        "@type": "VideoObject",
+        "@id": "https://viknesh1211.github.io/T-Fetch/#demo",
+        "name": "T Fetch demo: download Trinity College Dublin past papers in two clicks",
+        "description": "30-second demo of T Fetch: click the bookmark on any page, type a module, continue on TCD, click again, log in, and every past paper downloads as one zip. Uses sample papers.",
+        "thumbnailUrl": "https://viknesh1211.github.io/T-Fetch/demo-poster.jpg",
+        "contentUrl": "https://viknesh1211.github.io/T-Fetch/demo.mp4",
+        "uploadDate": "2026-12-11",
+        "duration": "PT30S",
+        "inLanguage": "en-IE"
+      },
+      {
         "@type": "HowTo",
         "@id": "https://viknesh1211.github.io/T-Fetch/#how",
         "name": "How to download Trinity College Dublin past papers",
@@ -225,6 +236,8 @@
     kbd { display: inline-block; min-width: 26px; text-align: center; background: var(--glass-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 8px; padding: 1px 7px; font: 600 14px/1.5 var(--font); color: var(--text); }
     code { background: var(--glass-2); border: 1px solid var(--line); padding: 1px 7px; border-radius: 8px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--lilac-2); }
 
+    .video { padding: 10px; border-radius: 30px; }
+    .video video { display: block; width: 100%; height: auto; border-radius: 22px; background: #000; }
     .twice { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 18px 22px; border-radius: 22px; background: rgba(216, 242, 106, .08); border-color: rgba(216, 242, 106, .28); color: var(--muted); }
     .twice strong { color: var(--lime); }
     .manual { margin-top: 16px; padding: 18px 22px; border-radius: 22px; }
@@ -295,6 +308,7 @@
     <a class="logo" href="./" aria-label="T Fetch home"><span class="logo-mark" aria-hidden="true">T</span>T Fetch</a>
     <nav aria-label="Main">
       <ul>
+        <li><a href="#demo">Demo</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#privacy">Privacy</a></li>
@@ -333,6 +347,18 @@
       <div class="float f2 glass" aria-hidden="true"><span class="ring"><span>3/3</span></span><div>Every year<small>In about a minute</small></div></div>
     </div>
   </div>
+
+  <section id="demo" class="wrap" aria-labelledby="demo-title">
+    <p class="eyebrow">See it in action</p>
+    <h2 id="demo-title">Watch the 30-second demo</h2>
+    <p class="section-lead">From any page to every past paper for your module, in two clicks. The demo uses sample papers.</p>
+    <div class="video glass">
+      <video controls muted playsinline preload="metadata" poster="demo-poster.jpg" width="1280" height="720">
+        <source src="demo.mp4" type="video/mp4">
+        <a href="demo.mp4">Watch the T Fetch demo (MP4, 30 seconds)</a>
+      </video>
+    </div>
+  </section>
 
   <section id="how" class="wrap" aria-labelledby="how-title">
     <p class="eyebrow">How it works</p>

@@ -17,9 +17,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/sidebar-home.png" alt="T Fetch sidebar welcome screen" width="38%">
-  &nbsp;
-  <img src="docs/sidebar-main.png" alt="T Fetch sidebar downloading Trinity College Dublin past papers" width="38%">
+  <a href="https://viknesh1211.github.io/T-Fetch/#demo">
+    <img src="docs/demo.gif" alt="30-second demo: T Fetch downloading every Trinity College Dublin past paper for a module" width="90%">
+  </a>
+  <br>
+  <sub>30-second demo with sample papers. <a href="docs/demo.mp4">Watch it as a video</a>.</sub>
 </p>
 
 ---

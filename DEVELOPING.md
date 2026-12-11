@@ -12,6 +12,7 @@ docs/
   bookmarklet.src.js readable source of that button's bookmark
   tfetch.js          the sidebar: UI, TCD login, module search, zip download
   sidebar-*.png      screenshots used by the README and website
+  demo.mp4, demo.gif, demo-poster.jpg   30-second demo (website video, README GIF)
   og-image.png       social share preview (1200×630)
   favicon.svg, apple-touch-icon.png, site.webmanifest
   404.html           not-found page
