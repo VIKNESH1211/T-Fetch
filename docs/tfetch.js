@@ -300,6 +300,10 @@
   var shadow = host.attachShadow({ mode: "open" });
   shadow.appendChild(el("style", { text: CSS }));
   var panel = el("div", { class: "panel hidden", role: "complementary", "aria-label": "T Fetch" });
+  // Keep typing inside T Fetch away from the page's own keyboard shortcuts.
+  ["keydown", "keypress", "keyup"].forEach(function (t) {
+    host.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
   shadow.appendChild(panel);
 
   function closeBtn() { return el("button", { class: "x", title: "Close T Fetch", "aria-label": "Close", text: "✕", onclick: hide }); }
