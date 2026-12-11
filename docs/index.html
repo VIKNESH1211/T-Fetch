@@ -57,7 +57,7 @@
         "installUrl": "https://viknesh1211.github.io/T-Fetch/#add",
         "screenshot": "https://viknesh1211.github.io/T-Fetch/sidebar-main.png",
         "image": "https://viknesh1211.github.io/T-Fetch/og-image.png",
-        "softwareVersion": "2.2.0",
+        "softwareVersion": "2.3.0",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -71,8 +71,8 @@
         "totalTime": "PT2M",
         "step": [
           { "@type": "HowToStep", "position": 1, "name": "Add T Fetch to Chrome", "text": "Show your Chrome bookmarks bar and drag the T Fetch button onto it." },
-          { "@type": "HowToStep", "position": 2, "name": "Click T Fetch", "text": "Click T Fetch in your bookmarks bar. It opens TCD's exams page; click it again and the sidebar opens." },
-          { "@type": "HowToStep", "position": 3, "name": "Get every year", "text": "Enter your TCD login and a module code or name. Every past paper for that module downloads as one zip." }
+          { "@type": "HowToStep", "position": 2, "name": "Click T Fetch", "text": "Click T Fetch in your bookmarks bar. The sidebar opens on the page you are on; type your module and press Continue on TCD." },
+          { "@type": "HowToStep", "position": 3, "name": "Get every year", "text": "On TCD's exams page, click T Fetch once more and enter your TCD password. Every past paper for that module downloads as one zip." }
         ]
       },
       {
@@ -310,7 +310,7 @@
       <h1>Every <span class="soft">Trinity past paper</span>, in one click.</h1>
       <p class="lead">T Fetch downloads every TCD past exam paper for your module, from every year, into one zip. It lives in your Chrome bookmarks bar and opens as a sidebar. Nothing to install.</p>
       <div class="cta">
-        <a class="bm" id="bookmarklet" href="javascript:(function(){if(location.hostname!=='www.tcd.ie'){location.href='https://www.tcd.ie/academicregistry/exams/%23t-fetch';return}if(window.TFetch){window.TFetch.toggle();return}var s=document.createElement('script');s.src='https://viknesh1211.github.io/T-Fetch/tfetch.js?v='+Date.now();s.onerror=function(){alert('T Fetch could not load. Check your internet connection and try again.')};document.documentElement.appendChild(s)})();" title="Drag me to your bookmarks bar"><span class="ico" aria-hidden="true">📚</span>T Fetch</a>
+        <a class="bm" id="bookmarklet" href="javascript:(function(){if(window.TFetch){window.TFetch.toggle();return}var s=document.createElement('script');s.src='https://viknesh1211.github.io/T-Fetch/tfetch.js?v='+Date.now();s.onerror=function(){location.href='https://www.tcd.ie/academicregistry/exams/%23t-fetch'};document.documentElement.appendChild(s)})();" title="Drag me to your bookmarks bar"><span class="ico" aria-hidden="true">📚</span>T Fetch</a>
         <span class="drag-hint"><span class="up" aria-hidden="true">↑</span> Drag it up to your bookmarks bar</span>
       </div>
       <p class="kb-hint" id="kb-hint">Can't see your bookmarks bar? Press <span id="kb"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd></span> to show it.</p>
@@ -345,12 +345,12 @@
       <article class="step glass">
         <div class="num">2</div>
         <h3>Click T Fetch</h3>
-        <p>It takes you to TCD's exams page. Click it once more and the T Fetch sidebar slides in.</p>
+        <p>The sidebar opens right where you are. Type your module and press <strong>Continue on TCD</strong>.</p>
       </article>
       <article class="step glass">
         <div class="num">3</div>
         <h3>Get every year</h3>
-        <p>Enter your TCD login and a module code (<code>BU1001</code>) or name (<code>financial accounting</code>). Every paper arrives as one zip.</p>
+        <p>On TCD's page, click T Fetch once more and enter your password. Every paper for your module arrives as one zip.</p>
       </article>
     </div>
     <details class="manual glass">

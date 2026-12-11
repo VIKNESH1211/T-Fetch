@@ -19,7 +19,10 @@ docs/
   .nojekyll          serve files as-is on GitHub Pages
 ```
 
-1. **The loader** is the `href` of the T Fetch button in `docs/index.html`, a `javascript:` URL. On `www.tcd.ie` it loads the latest `tfetch.js` from `https://viknesh1211.github.io/T-Fetch/`. Anywhere else, it opens TCD's public exams page so the next click works.
+1. **The loader** is the `href` of the T Fetch button in `docs/index.html`, a `javascript:` URL. It loads the latest `tfetch.js` from `https://viknesh1211.github.io/T-Fetch/` on whatever page you're on. If that site blocks outside scripts, it opens TCD's public exams page instead.
+   - **Off TCD**, the sidebar only asks for the module, because the browser won't let it read TCD's pages from another site. **Continue on TCD** opens `https://www.tcd.ie/academicregistry/exams/#t-fetch?m=<modules>`. The address carries only the module, never login details, and T Fetch writes nothing to the other site's storage.
+   - **On TCD**, the next click reads the module from the address, clears it, and asks for the login.
+   - To test off-site mode on the mock, also set `window.TFETCH_OFFSITE = true`.
 2. **`tfetch.js`** opens a sidebar inside a shadow DOM, so TCD's styles don't affect it. Because it runs on TCD's own origin, it can request the past papers pages with the student's login in an `Authorization: Basic` header. It never sends the login to any other origin.
 3. It reads the annual index page, visits each year page, matches module codes and names, downloads the PDFs one at a time with a 1-second pause, and saves them as one zip (built in the browser, no compression).
 
